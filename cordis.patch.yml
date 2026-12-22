@@ -1,0 +1,15 @@
+# dsh-work-discipline bundle patch: host-only work discipline guard.
+- insert:
+    - id: work-discipline
+      name: 'dsh-work-discipline'
+      config:
+        # 1-3 falsifiable hypotheses + acceptance standard: system prompt.
+        # Sync checkpoint: after this many tool calls without user-visible text.
+        checkpointEveryCalls: 10
+        # Or after this many minutes without user-visible text.
+        checkpointEveryMinutes: 5
+        # Root-cause stop line: hard stop, report status/options to the user.
+        rootCauseStopMinutes: 25
+        # Optional total tool-call cap per user task; 0 = no cap.
+        toolBudget: 0
+        enabled: true

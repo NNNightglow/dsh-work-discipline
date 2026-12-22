@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Work discipline",
+    "description": "Enforces the four work commitments: periodic user sync every ~10 tool calls or 5 minutes, a 25-minute root-cause stop line, and a tool-call budget."
+  }
+}

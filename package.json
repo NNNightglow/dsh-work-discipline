@@ -1,0 +1,50 @@
+{
+  "name": "dsh-work-discipline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Host-enforced work discipline for DeepSeek Harness: periodic user sync checkpoints, optional tool-call budget, and a 25-minute root-cause stop line.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "agent",
+    "work-discipline"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "logic.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.3.0-rc.4"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NNNightglow/dsh-work-discipline.git"
+  },
+  "homepage": "https://github.com/NNNightglow/dsh-work-discipline#readme",
+  "bugs": {
+    "url": "https://github.com/NNNightglow/dsh-work-discipline/issues"
+  }
+}
