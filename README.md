@@ -2,16 +2,20 @@
 
 把四条工作承诺做成 DeepSeek Harness（DSH）**宿主侧运行时约束**，而不是靠模型自觉。
 
-[![npm](https://img.shields.io/npm/v/dsh-work-discipline)](https://www.npmjs.com/package/dsh-work-discipline)
-
 ## 安装
 
 要求：DSH ≥ 0.3.0-rc.4、Node ≥ 20。
 
-从 npm 安装：
+从 GitHub 安装：
 
 ```bash
-npx @deepseek-ai/dsh plugin --profile desktop add dsh-work-discipline
+npx @deepseek-ai/dsh plugin --profile desktop add github:NNNightglow/dsh-work-discipline
+```
+
+或锁定某个提交（可复现安装）：
+
+```bash
+npx @deepseek-ai/dsh plugin --profile desktop add github:NNNightglow/dsh-work-discipline#<commit-sha>
 ```
 
 安装后**重启 DeepSeek Harness**（或让插件管理器热加载）生效。把 `--profile desktop` 换成你的实际 profile 名。
@@ -22,19 +26,7 @@ npx @deepseek-ai/dsh plugin --profile desktop add dsh-work-discipline
 npx @deepseek-ai/dsh plugin --profile desktop remove dsh-work-discipline
 ```
 
-## 从 GitHub 仓库直接安装
-
-尚未发布到 npm 时，也可以把本仓库地址换成实际地址直接安装：
-
-```bash
-npx @deepseek-ai/dsh plugin --profile desktop add github:NNNightglow/dsh-work-discipline
-```
-
-或指定某个提交（可复现安装）：
-
-```bash
-npx @deepseek-ai/dsh plugin --profile desktop add github:NNNightglow/dsh-work-discipline#<commit-sha>
-```
+> 尚未发布到 npm。发布后也可以直接 `npx @deepseek-ai/dsh plugin --profile desktop add dsh-work-discipline` 安装。
 
 ## 它做什么
 
