@@ -5,8 +5,8 @@
  *   1. Before acting: state 1-3 falsifiable hypotheses ordered by evidence
  *      cost, plus the acceptance standard (system prompt text).
  *   2. Sync every `checkpointEveryCalls` tool calls or `checkpointEveryMinutes`
- *      minutes without user-visible output: further tool calls are denied until
- *      the model writes visible assistant text.
+ *      minutes without user-visible output: tool calls are paused until the
+ *      model writes visible assistant text, then the task resumes.
  *   3. `rootCauseStopMinutes` after the task starts: hard stop; the model must
  *      report status and options to the user.
  *   4. Once the root cause is confirmed, stop reading and fix first; verify
@@ -31,7 +31,7 @@ const PROTOCOL_TEXT = `# Work discipline (host-enforced)
 These four commitments are enforced by a runtime guard. A denied tool call is not a tool failure; it is the budget asking you to report to the user.
 
 1. **Before acting, list 1-3 falsifiable hypotheses ordered by evidence cost** (cheapest evidence first: inspect the data, then grep the decision logic, then look at UI/plugins). State the acceptance standard (the observable result that proves the task done) before changing anything.
-2. **Sync with the user every ~10 tool calls or ~5 minutes**: what is confirmed, what is excluded, and what happens next. Only an assistant message with visible text counts as a sync; reasoning and tool calls do not. When the tool-call or time budget runs out without a sync, further tool calls are denied until you write that progress message.
+2. **Sync with the user every ~10 tool calls or ~5 minutes**: what is confirmed, what is excluded, and what happens next. Only an assistant message with visible text counts as a sync; reasoning and tool calls do not. When the tool-call or time budget runs out without a sync, tool calls are paused until you write that progress message; after the message, resume the task — the checkpoint only gates tool calls until the report is written, it does not end the task.
 3. **Root-cause stop line: 25 minutes.** If the root cause is still not narrowed after that, stop digging and report the current status and options to the user instead of continuing to call tools.
 4. **Once the root cause is confirmed, stop expanding the investigation**: fix first, then verify against the acceptance standard. Do not keep reading unrelated packages.
 

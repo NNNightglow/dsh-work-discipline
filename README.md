@@ -48,6 +48,7 @@ npx @deepseek-ai/dsh plugin --profile desktop add github:NNNightglow/dsh-work-di
 补充说明：
 
 - 计数从插件加载后该会话的第一次工具调用开始；用户发新消息（`user/message` 且 `source.kind === 'user'`）会开启新的任务窗口并重置计数和硬停。
+- 同步（checkpoint）只是任务进行中的进度汇报：写完带可见文本的消息后**继续任务**；真正结束任务的是 25 分钟根因硬停或用户发来新消息。
 - 子代理 / 旁路对话（`header.origin !== undefined` 或 `delegationDepth > 0`）不受约束，只有面向用户的顶层会话生效。
 - 可选的每任务工具调用总预算 `toolBudget`（默认 `0` = 关闭）。开启后达到总数也会被拦截。
 
