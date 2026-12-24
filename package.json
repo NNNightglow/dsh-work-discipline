@@ -1,6 +1,6 @@
 {
   "name": "dsh-work-discipline",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "type": "module",
   "description": "Host-enforced work discipline for DeepSeek Harness: periodic user sync checkpoints, optional tool-call budget, and a 25-minute root-cause stop line.",
   "license": "MIT",
